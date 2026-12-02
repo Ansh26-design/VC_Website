@@ -240,7 +240,140 @@
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+/* Business case */
+.solutions-business-case-section {
+  margin-bottom: 48px;
+  padding: clamp(24px, 3vw, 40px);
+  background: #f4f5f6;
+  border-radius: 18px;
+}
+
+.solutions-use-cases--dark .solutions-business-case-section {
+  background: #191b20;
+}
+
+.solutions-business-case-header {
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.solutions-business-case-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  color: #e84a53;
+  background: rgba(232, 74, 83, 0.1);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.solutions-business-case-title {
+  margin: 0 0 12px;
+  color: var(--sol-text);
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.solutions-business-case-title span {
+  display: block;
+  color: #e84a53;
+}
+
+.solutions-business-case-subtitle {
+  margin: 0;
+  color: var(--sol-muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.solutions-business-case-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.solutions-business-case-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 226px;
+  padding: 20px 18px 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--sol-card);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-top: 2px solid #e84a53;
+  border-radius: 14px;
+  box-shadow: var(--sol-soft-shadow);
+}
+
+.solutions-use-cases--dark .solutions-business-case-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  border-top-color: #e84a53;
+}
+
+.solutions-business-case-card-number {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--sol-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.solutions-business-case-card-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #10192f;
+  border-radius: 12px;
+}
+
+.solutions-business-case-card-title {
+  margin: 0 0 8px;
+  color: var(--sol-text);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.solutions-business-case-card-description {
+  margin: 0 0 16px;
+  color: var(--sol-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.solutions-business-case-card-metric {
+  display: flex;
+  margin-top: auto;
+  flex-direction: column;
+  gap: 3px;
+  color: #e84a53;
+}
+
+.solutions-business-case-card-metric strong {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.solutions-business-case-card-metric span {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 /* Revenue Impact Section (Built around what actually moves revenue) */
@@ -1480,6 +1613,10 @@
     order: -1;
   }
 
+  .solutions-business-case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .solutions-use-cases-detail {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -1694,6 +1831,24 @@
 }
 
 @media (max-width: 600px) {
+  .solutions-business-case-section {
+    padding: 24px 16px;
+    border-radius: 14px;
+  }
+
+  .solutions-business-case-header {
+    margin-bottom: 22px;
+  }
+
+  .solutions-business-case-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .solutions-business-case-card {
+    min-height: 0;
+  }
+
   .solutions-showcase-card {
     padding: 24px 16px 18px;
     border-radius: 10px;

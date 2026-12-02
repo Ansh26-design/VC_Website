@@ -10,7 +10,7 @@ import {
   CheckCircleOutlined,
   RedeemOutlined,
 } from '@mui/icons-material';
-import { Zap, ShieldCheck, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { Zap, ShieldCheck, TrendingUp, CheckCircle2, PackageCheck } from 'lucide-react';
 import Container from '../../Components/UI/Container';
 import Button from '../../Components/UI/Button/Button';
 import { ASSETS_URL } from '../../Common/constants';
@@ -75,6 +75,41 @@ const heroBullets = [
   { title: 'Less uncertainty', text: 'Simulate photoreal lighting in real-time.' },
   { title: 'Less Waste', text: 'Replace expensive physical mockups and returns.' },
   { title: 'Higher deal value', text: 'Enable seamless premium luminaire upselling.' },
+];
+
+const businessCaseCards = [
+  {
+    number: '01',
+    title: 'Win more specs',
+    description: 'Buyers see your luminaires lit in their own space before they decide.',
+    metric: 'See it lit',
+    metricLabel: "IN THE BUYER'S SPACE",
+    icon: <TrendingUp size={18} />,
+  },
+  {
+    number: '02',
+    title: 'Close faster',
+    description: 'Approval in 2 days instead of 28.',
+    metric: '28 → 2',
+    metricLabel: 'APPROVAL DAYS',
+    icon: <Zap size={18} />,
+  },
+  {
+    number: '03',
+    title: 'Spend less',
+    description: 'No physical samples or mock-ups.',
+    metric: 'Zero',
+    metricLabel: 'PHYSICAL SAMPLES',
+    icon: <PackageCheck size={18} />,
+  },
+  {
+    number: '04',
+    title: 'Reduce risk',
+    description: 'Glare and compliance checked before installation.',
+    metric: 'Before install',
+    metricLabel: 'GLARE & COMPLIANCE CHECKED',
+    icon: <ShieldCheck size={18} />,
+  },
 ];
 
 type RevenueImpactCard = {
@@ -721,6 +756,46 @@ const SolutionsUseCases = () => {
               </div>
             </section>
 
+            {/* Business case */}
+            <motion.section
+              className="solutions-business-case-section"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45 }}
+            >
+              <header className="solutions-business-case-header">
+                <span className="solutions-business-case-eyebrow">
+                  <span aria-hidden="true">◷</span> FOR LIGHTING LEADERS
+                </span>
+                <h2 className="solutions-business-case-title">
+                  The Business Case in <span>30 Seconds</span>
+                </h2>
+                <p className="solutions-business-case-subtitle">
+                  What Spaces365 changes for your revenue, cost and risk.
+                </p>
+              </header>
+
+              <div className="solutions-business-case-grid">
+                {businessCaseCards.map((card) => (
+                  <article key={card.number} className="solutions-business-case-card">
+                    <span className="solutions-business-case-card-number">{card.number}</span>
+                    <span className="solutions-business-case-card-icon" aria-hidden="true">
+                      {card.icon}
+                    </span>
+                    <h3 className="solutions-business-case-card-title">{card.title}</h3>
+                    <p className="solutions-business-case-card-description">
+                      {card.description}
+                    </p>
+                    <div className="solutions-business-case-card-metric">
+                      <strong>{card.metric}</strong>
+                      <span>{card.metricLabel}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </motion.section>
+
             {/* Showcase Section */}
             <motion.section
               className="solutions-showcase-section"
@@ -741,8 +816,8 @@ const SolutionsUseCases = () => {
                 </p>
                 <div className="solutions-showcase-media">
                   <img
-                    src={ASSETS_URL.SOLUTIONS_USE_CASES_BANNER}
-                    alt="Turn every spec sheet into a closed deal — faster"
+                    src="/three-step-3d-product-workflow.png"
+                    alt="Three-step 3D product workflow: upload product data, build digital twins, and sell with interactive 3D."
                     loading="lazy"
                   />
                 </div>
