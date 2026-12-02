@@ -85,6 +85,17 @@
   width: auto;
 }
 
+/* Business case */
+.spaces365-business-case {
+  margin-bottom: clamp(72px, 8vw, 100px);
+}
+
+.spaces365-business-case__artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Layout: one shared sticky sidebar + stacked content sections */
 .spaces365-body {
   display: grid;
@@ -1116,6 +1127,18 @@
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--s365-muted);
+}
+
+.spaces365-impact__card-points {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--s365-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.spaces365-impact__card-points li + li {
+  margin-top: 4px;
 }
 
 /* ==========================================================================

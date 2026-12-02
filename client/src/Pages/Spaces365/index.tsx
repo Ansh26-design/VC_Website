@@ -1,7 +1,7 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSelector } from 'react-redux';
-import { Sparkles, FileText, Sun } from 'lucide-react';
+import { FileText, Sparkles, Sun } from 'lucide-react';
 import Container from '../../Components/UI/Container';
 import { ASSETS_URL } from '../../Common/constants';
 import type { RootState } from '../../Redux/Store';
@@ -39,6 +39,7 @@ type ReferenceLink = {
 const sidebarLinks = [
   { label: 'Introduction', target: 'introduction' },
   { label: 'Reconstruction', target: 'reconstruction' },
+  { label: 'Business case', target: 'business-case' },
   { label: 'Onboarding', target: 'onboarding' },
   { label: 'Impact', target: 'impact' },
   { label: 'Architecture', target: 'architecture' },
@@ -303,6 +304,7 @@ type ImpactCategory = {
   id: string;
   title: string;
   description: string;
+  points: string[];
   image: string;
 };
 
@@ -312,6 +314,7 @@ const impactCategories: ImpactCategory[] = [
     title: 'Residential',
     description:
       'Elevated residential ambient layouts. High-fidelity glass transparency, accurate color temperature, and true task light modeling.',
+    points: ['Buyers see it at home', 'Fewer returns', 'Easier upsell to premium'],
     image: ASSETS_URL.SPACES365_IMPACT_RESIDENTIAL,
   },
   {
@@ -319,6 +322,7 @@ const impactCategories: ImpactCategory[] = [
     title: 'Commercial',
     description:
       'Continuous linear slot runs, standard office troffers, and functional high-bay arrays, complete with robust Revit profiles.',
+    points: ['Win the spec', 'Fewer change orders', 'Faster sign-off'],
     image: ASSETS_URL.SPACES365_IMPACT_COMMERCIAL,
   },
   {
@@ -326,6 +330,7 @@ const impactCategories: ImpactCategory[] = [
     title: 'Hospitality',
     description:
       'Ornate chandeliers, custom wall sconces, and layered architectural spotlighting, tuned for moody luxury dining ambiances.',
+    points: ['Mood approved before install', 'One shared room for designers', 'Fewer site visits'],
     image: ASSETS_URL.SPACES365_IMPACT_HOSPITALITY,
   },
   {
@@ -333,6 +338,7 @@ const impactCategories: ImpactCategory[] = [
     title: 'Healthcare',
     description:
       'Ultra-precise photometric representations matching strict clinical glare limits, clean room assemblies, and hospital standards.',
+    points: ['Glare compliance proven', 'Fewer site revisits', 'Audit-ready records'],
     image: ASSETS_URL.SPACES365_IMPACT_HEALTHCARE,
   },
 ];
@@ -622,7 +628,7 @@ const Spaces365 = () => {
             >
               <header className="spaces365-hero">
                 <h1 className="spaces365-hero__title">
-                  Spaces365: A 3DCommerce Platform For Lighting Companies.
+                  Spaces365: Win the spec. Get approval in days, not weeks.
                 </h1>
                 <p className="spaces365-hero__subtitle">
                   Win competitive lighting deals in B2B, B2C and B2G, and carry each one from first spec 
@@ -858,6 +864,18 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
               </motion.div>
             </section>
 
+            {/* Business case */}
+            <section
+              id="business-case"
+              className="spaces365-section spaces365-business-case"
+            >
+              <img
+                className="spaces365-business-case__artwork"
+                src="/business-case-60-seconds.svg"
+                alt="The business case in 60 seconds: win more projects, close faster, spend less, and reduce risk."
+              />
+            </section>
+
             {/* Onboarding */}
             <section
               id="onboarding"
@@ -1007,6 +1025,11 @@ to final approval : <b>Street & outdoor lighting, commercial & residential.</b>
                     <div className="spaces365-impact__card-body">
                       <h3 className="spaces365-impact__card-title">{cat.title}</h3>
                       <p className="spaces365-impact__card-desc">{cat.description}</p>
+                      <ul className="spaces365-impact__card-points">
+                        {cat.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
                     </div>
                   </motion.div>
                 ))}
