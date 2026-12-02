@@ -23,6 +23,10 @@ type ImageItem = {
 };
 
 const BASE_URL = 'https://d3t7cnf9sa42u5.cloudfront.net/';
+const getImageUrl = (image: string | undefined) => {
+  if (!image) return undefined;
+  return image.startsWith('/') ? image : BASE_URL + image;
+};
 
 const IMAGE_ASSETS = [
   {
@@ -36,9 +40,9 @@ const IMAGE_ASSETS = [
     desc: 'Hospitals',
   },
   {
-    img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_3.webp',
-    title: 'Exterior',
-    desc: 'Exterior Room',
+    img: '/rainy-suburban-streetlight-reflections.png',
+    title: 'Rainy Suburban Streetlight Reflections',
+    desc: 'Rainy suburban street with streetlight reflections on wet pavement.',
   },
   {
     img: 'VC_Website_lighting/websiteAssets/HDRenderImageAssets/Img_4.webp',
@@ -174,7 +178,7 @@ export default function HDRenderImages() {
             }}
           >
             <img
-              src={BASE_URL + item.img}
+              src={getImageUrl(item.img)}
               alt={item.title}
               loading="lazy"
               style={{
@@ -252,7 +256,7 @@ export default function HDRenderImages() {
             }}
           >
             <img
-              src={BASE_URL + shuffledImages[lightboxIndex]?.img}
+              src={getImageUrl(shuffledImages[lightboxIndex]?.img)}
               alt={shuffledImages[lightboxIndex]?.title}
               style={{
                 maxWidth: '85vw',

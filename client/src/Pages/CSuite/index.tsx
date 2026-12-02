@@ -79,6 +79,30 @@ const csuiteBenefits: BenefitItem[] = [
   },
 ];
 
+const businessProblemCards: BenefitItem[] = [
+  {
+    id: 'spec-substitution',
+    icon: <AlertTriangle size={20} strokeWidth={1.8} />,
+    title: 'Specs Get Substituted',
+    description:
+      'At bid stage, an unproven lighting design makes it easier for competitors to replace your specified product.',
+  },
+  {
+    id: 'mockup-cost',
+    icon: <Store size={20} strokeWidth={1.8} />,
+    title: 'Costly Mock-ups & Samples',
+    description:
+      'Physical mock-ups, sample kits, showrooms and travel add cost to every project.',
+  },
+  {
+    id: 'slow-approvals',
+    icon: <Clock size={20} strokeWidth={1.8} />,
+    title: 'Slow Approvals',
+    description:
+      'Designers, owners, contractors and reps review too late or not at all — putting the spec and margin at risk.',
+  },
+];
+
 type CauseEffectItem = {
   id: string;
   icon: React.ReactNode;
@@ -484,6 +508,40 @@ const CSuite = () => {
           </div>
         </section>
       </Container>
+
+      {/* Business problem */}
+      <section className="csuite-business-problem-section">
+        <Container>
+          <header className="csuite-business-problem-header">
+            <span className="csuite-business-problem-badge">
+              <span aria-hidden="true" /> THE BUSINESS PROBLEM
+            </span>
+            <h2 className="csuite-business-problem-title">
+              Every Lost Spec Is Lost Margin.
+            </h2>
+            <p className="csuite-business-problem-subtitle">
+              Lighting is still sold through 2D PDFs, sample kits and long approval loops.
+              <br />
+              Each one costs money — and gives the competitor a chance to swap you out.
+            </p>
+          </header>
+
+          <div className="csuite-business-problem-grid">
+            {businessProblemCards.map((item, index) => (
+              <article key={item.id} className="csuite-business-problem-card">
+                <span className="csuite-business-problem-number">
+                  0{index + 1}
+                </span>
+                <div className="csuite-business-problem-icon" aria-hidden="true">
+                  {item.icon}
+                </div>
+                <h3 className="csuite-business-problem-card-title">{item.title}</h3>
+                <p className="csuite-business-problem-card-description">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {/* Why It Matters to the C-Suite Section */}
       <section className="csuite-why-matters-section">
