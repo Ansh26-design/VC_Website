@@ -159,6 +159,7 @@ const COMMERCIAL_EXPLAINER_VIDEO_URL = 'https://www.youtube.com/embed/jdbg-mdF7j
 const RESIDENTIAL_OVERVIEW_VIDEO_URL = 'https://www.youtube.com/embed/9zyGZCFw6T0?autoplay=1';
 const HERO_EXPLAINER_VIDEO_URL = 'https://www.youtube.com/embed/eT0dsmGpl9w?autoplay=1';
 const STREET_LIGHTING_VIDEO_URL = 'https://www.youtube.com/embed/k6MutXnAeK0?autoplay=1';
+const STREET_LIGHTING_EXPLAINER_VIDEO_URL = 'https://www.youtube.com/embed/WG_Oth8sDBU?autoplay=1';
 
 /* ----------------------------------------------------------------------------
  * Shared bits
@@ -353,6 +354,8 @@ const OUTCOMES_TABS: OutcomeSegmentTab[] = [
       '',
     thumbnail: ASSETS_URL.OUTCOMES_THUMB_1,
     videoUrl: STREET_LIGHTING_VIDEO_URL,
+    explainerVideoUrl: STREET_LIGHTING_EXPLAINER_VIDEO_URL,
+    explainerVideoTitle: 'Street Lighting Explainer Video',
     items: [
       {
         title: 'Specs a council can defend',
