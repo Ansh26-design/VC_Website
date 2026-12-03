@@ -58,7 +58,7 @@ export const sendBookADemoMail_Template = async (data: any): Promise<{ success: 
     const sendOfficialMail = sendMail(
       {
         from: MAIL_FROM,
-        to: ["viscommerceform@gmail.com", "rktumuluri63@gmail.com", "rk@viscommerce.com", "aditya.tumuluri@gmail.com", "viscommercemeeting@gmail.com", "purvisehgal5@gmail.com", "Heena@viscommerce.com", "amitdubey6261@gmail.com"],
+        to: ["rktumuluri63@gmail.com", "rk@viscommerce.com", "aditya.tumuluri@gmail.com", "viscommercemeeting@gmail.com", "purvisehgal5@gmail.com", "amitdubey6261@gmail.com"],
         subject: "Your VisCommerce Demo is Confirmed – See You Soon!", // Subject line
         text: JSON.stringify(data), // plain text body
         html: `
