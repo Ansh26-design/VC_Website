@@ -8,7 +8,7 @@ import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 const SES_REGION = process.env.AWS_SES_REGION || "ap-south-1";
 const SES_ACCESS_KEY_ID = process.env.AWS_SES_ACCESS_KEY_ID || "";
 const SES_SECRET_ACCESS_KEY = process.env.AWS_SES_SECRET_ACCESS_KEY || "";
-const MAIL_FROM = process.env.MAIL_FROM || "viscommercesite@gmail.com";
+const MAIL_FROM = process.env.MAIL_FROM || "VisCommerce <info@viscommerce.com>";
 
 // If keys are provided, use them. Otherwise fall back to the AWS default
 // credential chain (env vars, ~/.aws, or the EC2 instance's IAM role).
