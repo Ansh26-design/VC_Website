@@ -61,7 +61,7 @@ single Node process serves both the SPA and the API in production.
 > adding a library, prefer the latest stable and remove it if a feature is dropped.
 
 ### Backend (`server/`)
-Express 4 + TypeScript, `nodemailer` (Gmail SMTP), `pg` (PostgreSQL), `puppeteer`,
+Express 4 + TypeScript, `@aws-sdk/client-sesv2` (Amazon SES), `pg` (PostgreSQL), `puppeteer`,
 `agora-access-token`. A few additional dependencies (`@supabase/supabase-js`,
 `mysql2`, `cheerio`, `minisearch`) are carried over from the previous project and are
 not all actively used by the two live endpoints. Scripts use `env-cmd` with

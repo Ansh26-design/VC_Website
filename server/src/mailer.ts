@@ -1,21 +1,63 @@
-import nodemailer from "nodemailer";
-import SMTPTransport from "nodemailer/lib/smtp-transport";
+import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
+
+// ---------------------------------------------------------------------------
+// Amazon SES configuration
+// Fill in the access key / secret (or set them in the environment).
+// The FROM address must be a verified identity in SES for the chosen region.
+// ---------------------------------------------------------------------------
+const SES_REGION = process.env.AWS_SES_REGION || "ap-south-1";
+const SES_ACCESS_KEY_ID = process.env.AWS_SES_ACCESS_KEY_ID || "";
+const SES_SECRET_ACCESS_KEY = process.env.AWS_SES_SECRET_ACCESS_KEY || "";
+const MAIL_FROM = process.env.MAIL_FROM || "viscommercesite@gmail.com";
+
+// If keys are provided, use them. Otherwise fall back to the AWS default
+// credential chain (env vars, ~/.aws, or the EC2 instance's IAM role).
+const sesClient = new SESv2Client({
+  region: SES_REGION,
+  ...(SES_ACCESS_KEY_ID && SES_SECRET_ACCESS_KEY
+    ? {
+        credentials: {
+          accessKeyId: SES_ACCESS_KEY_ID,
+          secretAccessKey: SES_SECRET_ACCESS_KEY,
+        },
+      }
+    : {}),
+});
+
+type MailOptions = {
+  from?: string;
+  to: string[];
+  subject: string;
+  html: string;
+  text?: string;
+};
+
+const sendMail = async ({ from = MAIL_FROM, to, subject, html, text }: MailOptions) => {
+  return sesClient.send(
+    new SendEmailCommand({
+      FromEmailAddress: from,
+      Destination: { ToAddresses: to },
+      Content: {
+        Simple: {
+          Subject: { Data: subject, Charset: "UTF-8" },
+          Body: {
+            Html: { Data: html, Charset: "UTF-8" },
+            ...(text ? { Text: { Data: text, Charset: "UTF-8" } } : {}),
+          },
+        },
+      },
+    })
+  );
+};
 
 // mail to send to the acknoledge and notifiers in the book demo feature
 export const sendBookADemoMail_Template = async (data: any): Promise<{ success: boolean }> => {
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: "viscommercesite@gmail.com",
-      pass: "bkfkpwinqgbvullk",
-    },
-  } as SMTPTransport.Options);
   // sending mail to the internel team
   try {
     const formattedTimeAndZone = formatTimeAndZone(data?.date, data?.time, data?.timeZone);
-    const sendOfficialMail = transporter.sendMail(
+    const sendOfficialMail = sendMail(
       {
-        from: "viscommercesite@gmail.com",
+        from: MAIL_FROM,
         to: ["viscommerceform@gmail.com", "rktumuluri63@gmail.com", "rk@viscommerce.com", "aditya.tumuluri@gmail.com", "viscommercemeeting@gmail.com", "purvisehgal5@gmail.com", "Heena@viscommerce.com", "amitdubey6261@gmail.com"],
         subject: "Your VisCommerce Demo is Confirmed – See You Soon!", // Subject line
         text: JSON.stringify(data), // plain text body
@@ -193,15 +235,12 @@ export const sendBookADemoMail_Template = async (data: any): Promise<{ success: 
 </html>
 
       `, // html body
-      },
-      (err) => {
-        console.log(err);
       }
     );
     // sending mail to the users
-    const sendUserMail = transporter.sendMail(
+    const sendUserMail = sendMail(
       {
-        from: "viscommercesite@gmail.com", // sender address
+        from: MAIL_FROM, // sender address
         to: [data.email], // list of receivers
         subject: "Your VisCommerce Demo is Confirmed – See You Soon!", // Subject line
         //text: JSON.stringify(data), // plain text body
@@ -361,10 +400,6 @@ export const sendBookADemoMail_Template = async (data: any): Promise<{ success: 
 
 
     `, // html body
-      },
-
-      (err) => {
-        console.log(err);
       }
     );
     await Promise.all([sendOfficialMail, sendUserMail]);
@@ -479,22 +514,15 @@ function formatTimeAndZone(dateStr: string | undefined, timeStr: string | undefi
 
 // mail template for Pricing & Catalog Scoping inquiries
 export const sendPricingInquiryMail_Template = async (data: any): Promise<{ success: boolean }> => {
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: "viscommercesite@gmail.com",
-      pass: "bkfkpwinqgbvullk",
-    },
-  } as SMTPTransport.Options);
 
   try {
     const timeZone = data?.timeZone || "UTC";
     const addedOn = data?.addedon || new Date().toLocaleDateString("en-GB");
 
     // 1. Send official notification mail to the internal team
-    const sendOfficialMail = transporter.sendMail(
+    const sendOfficialMail = sendMail(
       {
-        from: "viscommercesite@gmail.com",
+        from: MAIL_FROM,
         to: [
           "viscommerceform@gmail.com",
           "rktumuluri63@gmail.com",
@@ -560,16 +588,13 @@ export const sendPricingInquiryMail_Template = async (data: any): Promise<{ succ
   </body>
 </html>
         `,
-      },
-      (err) => {
-        if (err) console.error("Error sending official pricing mail:", err);
       }
     );
 
     // 2. Send confirmation email to the prospect
-    const sendUserMail = transporter.sendMail(
+    const sendUserMail = sendMail(
       {
-        from: "viscommercesite@gmail.com",
+        from: MAIL_FROM,
         to: [data.email],
         subject: "We've Received Your Spaces365 Catalog Scoping Request – VisCommerce",
         html: `
@@ -693,9 +718,6 @@ export const sendPricingInquiryMail_Template = async (data: any): Promise<{ succ
   </body>
 </html>
         `,
-      },
-      (err) => {
-        if (err) console.error("Error sending user confirmation mail:", err);
       }
     );
 
